@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Поздравление</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at 50% 50%, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    overflow: hidden;
+    animation: bgShift 20s linear infinite;
+  }
+
+  @keyframes bgShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 25px;
+    text-align: center;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ff6b6b, #ff4757);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+
+  button:hover {
+    transform: scale(1.08);
+  }
+
+  #messages {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 600px;
+  }
+
+  .message {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px #fff, 0 0 16px #ff6b6b, 0 0 24px #ff4757;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    opacity: 0;
+    animation: typing 3s steps(30, end) forwards, glow 1.5s infinite alternate;
+  }
+
+  @keyframes typing {
+    from { width: 0; opacity: 1; }
+    to { width: 100%; opacity: 1; }
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 8px #fff, 0 0 16px #ff6b6b, 0 0 24px #ff4757; }
+    to { text-shadow: 0 0 12px #fff, 0 0 20px #ff6b6b, 0 0 32px #ff4757; }
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    top: -10px;
+    opacity: 0.8;
+    border-radius: 50%;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  .firework {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    button { font-size: 1rem; padding: 12px 20px; }
+    .message { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+  <h1>Нажми на кнопку 🎉</h1>
+  <button onclick="showMessage()">Нажми</button>
+  <div id="messages"></div>
+
+  <script>
+    function showMessage() {
+      const container = document.getElementById("messages");
+      container.innerHTML = "";
+
+      const msg = document.createElement("div");
+      msg.classList.add("message");
+      msg.textContent = "С днём рождения, Давид! 🎂🥳";
+      container.appendChild(msg);
+
+      createConfetti();
+      createFireworks();
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+
+        const size = Math.random() * 8 + 4;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        confetti.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        setTimeout(() => confetti.remove(), 6000);
+      }
+    }
+
+    function createFireworks() {
+      for (let i = 0; i < 10; i++) {
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        const size = Math.random() * 10 + 10;
+        fw.style.width = `${size}px`;
+        fw.style.height = `${size}px`;
+        fw.style.left = Math.random() * window.innerWidth + 'px';
+        fw.style.top = Math.random() * window.innerHeight/2 + 'px';
+        fw.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 70%)`;
+        document.body.appendChild(fw);
+
+        fw.animate([
+          {transform: 'scale(0)', opacity: 1},
+          {transform: `scale(${Math.random()*2 + 1})`, opacity: 0}
+        ], {duration: 800, easing: 'ease-out'});
+
+        setTimeout(() => fw.remove(), 800);
+      }
+    }
+  </script>
+</body>
+</html>
